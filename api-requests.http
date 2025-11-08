@@ -1,0 +1,75 @@
+### NestJS Spring Session API - Example Requests
+
+# You can use this file with REST Client extension in VS Code
+# Or use these as curl command references
+
+### Variables
+@baseUrl = http://localhost:3000
+@sessionId = YOUR_SESSION_ID_HERE
+
+### Root - Get API Info
+GET {{baseUrl}}
+Accept: application/json
+
+### Health Check
+GET {{baseUrl}}/health
+Accept: application/json
+
+###
+
+### Check Authentication (Replace SESSION value with actual session ID)
+GET {{baseUrl}}/check-auth
+Accept: application/json
+Cookie: SESSION={{sessionId}}
+
+###
+
+### Access Protected Resource
+GET {{baseUrl}}/protected
+Accept: application/json
+Cookie: SESSION={{sessionId}}
+
+###
+
+### Get User Profile
+GET {{baseUrl}}/profile
+Accept: application/json
+Cookie: SESSION={{sessionId}}
+
+###
+
+### Debug Session Data (Replace with actual session ID)
+GET {{baseUrl}}/debug-session/{{sessionId}}
+Accept: application/json
+
+###
+
+### Test Invalid Session (Should return 401)
+GET {{baseUrl}}/check-auth
+Accept: application/json
+Cookie: SESSION=invalid-session-id-12345
+
+###
+
+### Test No Cookie (Should return 401)
+GET {{baseUrl}}/check-auth
+Accept: application/json
+
+###
+
+## cURL Examples
+
+# Check authentication
+# curl http://localhost:3000/check-auth -H "Cookie: SESSION=your-session-id"
+
+# Access protected resource
+# curl http://localhost:3000/protected -H "Cookie: SESSION=your-session-id"
+
+# Get profile
+# curl http://localhost:3000/profile -H "Cookie: SESSION=your-session-id"
+
+# Debug session
+# curl http://localhost:3000/debug-session/your-session-id
+
+# Health check
+# curl http://localhost:3000/health
